@@ -1,0 +1,11 @@
+[
+  {"name": "n1_plus_spec", "kind": "file", "text": "trait Shown: Copy + spec {}\n"},
+  {"name": "n1_control", "kind": "file", "text": "trait Shown: Copy + spec + Sized {}\n"},
+  {"name": "n2_impl_spec", "kind": "file", "text": "fn f() -> impl spec { 1 }\n"},
+  {"name": "n2_control", "kind": "file", "text": "fn f() -> impl spec + Sized { 1 }\n"},
+  {"name": "n3_impl_plus_spec", "kind": "file", "text": "fn f() -> impl Copy + spec { 1 }\n"},
+  {"name": "n4_where_spec", "kind": "file", "text": "fn f<T>(x: T) -> T where T: spec { x }\n"},
+  {"name": "n4_control", "kind": "file", "text": "fn f<T>(x: T) -> T where T: spec + Sized { x }\n"},
+  {"name": "n5_where_for", "kind": "file", "text": "fn f<T>(x: T) -> T where T: Copy for \"x86-64-v3\" { .. } { x }\n"},
+  {"name": "n5_control", "kind": "file", "text": "fn f<T>(x: T) -> T where T: Copy ensures { .. } { x }\n"}
+]
