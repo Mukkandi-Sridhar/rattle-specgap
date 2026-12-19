@@ -1,0 +1,44 @@
+[
+  {
+    "name": "b1_hint_char",
+    "kind": "body",
+    "text": "{\nmatch c {\n    #[allow(unreachable_patterns)]\n    'a' => 1,\n    _ => 0,\n}\n}",
+    "accepted": false
+  },
+  {
+    "name": "b1_control",
+    "kind": "body",
+    "text": "{\nmatch c {\n    #[allow(unreachable_patterns)]\n    1 => 1,\n    _ => 0,\n}\n}",
+    "accepted": true
+  },
+  {
+    "name": "b2_spec_last",
+    "kind": "file",
+    "text": "trait Shown: spec {}\n",
+    "accepted": false
+  },
+  {
+    "name": "b2_control",
+    "kind": "file",
+    "text": "trait Shown: spec + Sized {}\n",
+    "accepted": true
+  },
+  {
+    "name": "b3_for_after_bounds",
+    "kind": "file",
+    "text": "fn f() -> impl Copy for \"x86-64-v3\" { .. } { 1 }\n",
+    "accepted": false
+  },
+  {
+    "name": "b3_control_ensures",
+    "kind": "file",
+    "text": "fn f() -> impl Copy ensures { .. } { 1 }\n",
+    "accepted": true
+  },
+  {
+    "name": "b3_control_no_bound",
+    "kind": "file",
+    "text": "fn f() -> u8 for \"x86-64-v3\" { .. } { 1 }\n",
+    "accepted": true
+  }
+]

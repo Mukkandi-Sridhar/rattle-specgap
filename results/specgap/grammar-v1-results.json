@@ -1,0 +1,1378 @@
+[
+  {
+    "name": "s_trait_one_bound",
+    "kind": "file",
+    "text": "trait Shown: Sized {}\n",
+    "seed": "trait_one_bound",
+    "op": "seed",
+    "accepted": true
+  },
+  {
+    "name": "v1",
+    "kind": "file",
+    "text": "trait Shown: spec {}\n",
+    "seed": "trait_one_bound",
+    "op": "ident->spec",
+    "accepted": false
+  },
+  {
+    "name": "v2",
+    "kind": "file",
+    "text": "trait Shown: requires {}\n",
+    "seed": "trait_one_bound",
+    "op": "ident->requires",
+    "accepted": false
+  },
+  {
+    "name": "v3",
+    "kind": "file",
+    "text": "trait Shown: ensures {}\n",
+    "seed": "trait_one_bound",
+    "op": "ident->ensures",
+    "accepted": false
+  },
+  {
+    "name": "v4",
+    "kind": "file",
+    "text": "trait Shown: ghost {}\n",
+    "seed": "trait_one_bound",
+    "op": "ident->ghost",
+    "accepted": false
+  },
+  {
+    "name": "v5",
+    "kind": "file",
+    "text": "trait Shown: decreases {}\n",
+    "seed": "trait_one_bound",
+    "op": "ident->decreases",
+    "accepted": true
+  },
+  {
+    "name": "v6",
+    "kind": "file",
+    "text": "trait Shown: proof {}\n",
+    "seed": "trait_one_bound",
+    "op": "ident->proof",
+    "accepted": true
+  },
+  {
+    "name": "v7",
+    "kind": "file",
+    "text": "trait Shown: for {}\n",
+    "seed": "trait_one_bound",
+    "op": "ident->for",
+    "accepted": false
+  },
+  {
+    "name": "v8",
+    "kind": "file",
+    "text": "trait Shown: where {}\n",
+    "seed": "trait_one_bound",
+    "op": "ident->where",
+    "accepted": true
+  },
+  {
+    "name": "v9",
+    "kind": "file",
+    "text": "trait Shown: impl {}\n",
+    "seed": "trait_one_bound",
+    "op": "ident->impl",
+    "accepted": false
+  },
+  {
+    "name": "v10",
+    "kind": "file",
+    "text": "trait Shown: dyn {}\n",
+    "seed": "trait_one_bound",
+    "op": "ident->dyn",
+    "accepted": false
+  },
+  {
+    "name": "s_trait_two_bounds",
+    "kind": "file",
+    "text": "trait Shown: Copy + Sized {}\n",
+    "seed": "trait_two_bounds",
+    "op": "seed",
+    "accepted": true
+  },
+  {
+    "name": "v11",
+    "kind": "file",
+    "text": "trait Shown: Copy + spec {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->spec",
+    "accepted": false
+  },
+  {
+    "name": "v12",
+    "kind": "file",
+    "text": "trait Shown: spec + Sized {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->spec",
+    "accepted": true
+  },
+  {
+    "name": "v13",
+    "kind": "file",
+    "text": "trait Shown: Copy + requires {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->requires",
+    "accepted": false
+  },
+  {
+    "name": "v14",
+    "kind": "file",
+    "text": "trait Shown: requires + Sized {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->requires",
+    "accepted": false
+  },
+  {
+    "name": "v15",
+    "kind": "file",
+    "text": "trait Shown: Copy + ensures {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->ensures",
+    "accepted": false
+  },
+  {
+    "name": "v16",
+    "kind": "file",
+    "text": "trait Shown: ensures + Sized {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->ensures",
+    "accepted": false
+  },
+  {
+    "name": "v17",
+    "kind": "file",
+    "text": "trait Shown: Copy + ghost {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->ghost",
+    "accepted": false
+  },
+  {
+    "name": "v18",
+    "kind": "file",
+    "text": "trait Shown: ghost + Sized {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->ghost",
+    "accepted": false
+  },
+  {
+    "name": "v19",
+    "kind": "file",
+    "text": "trait Shown: Copy + decreases {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->decreases",
+    "accepted": true
+  },
+  {
+    "name": "v20",
+    "kind": "file",
+    "text": "trait Shown: decreases + Sized {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->decreases",
+    "accepted": true
+  },
+  {
+    "name": "v21",
+    "kind": "file",
+    "text": "trait Shown: Copy + proof {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->proof",
+    "accepted": true
+  },
+  {
+    "name": "v22",
+    "kind": "file",
+    "text": "trait Shown: proof + Sized {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->proof",
+    "accepted": true
+  },
+  {
+    "name": "v23",
+    "kind": "file",
+    "text": "trait Shown: Copy + for {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->for",
+    "accepted": false
+  },
+  {
+    "name": "v24",
+    "kind": "file",
+    "text": "trait Shown: for + Sized {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->for",
+    "accepted": false
+  },
+  {
+    "name": "v25",
+    "kind": "file",
+    "text": "trait Shown: Copy + where {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->where",
+    "accepted": true
+  },
+  {
+    "name": "v26",
+    "kind": "file",
+    "text": "trait Shown: where + Sized {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->where",
+    "accepted": false
+  },
+  {
+    "name": "v27",
+    "kind": "file",
+    "text": "trait Shown: Copy + impl {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->impl",
+    "accepted": false
+  },
+  {
+    "name": "v28",
+    "kind": "file",
+    "text": "trait Shown: impl + Sized {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->impl",
+    "accepted": false
+  },
+  {
+    "name": "v29",
+    "kind": "file",
+    "text": "trait Shown: Copy + dyn {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->dyn",
+    "accepted": false
+  },
+  {
+    "name": "v30",
+    "kind": "file",
+    "text": "trait Shown: dyn + Sized {}\n",
+    "seed": "trait_two_bounds",
+    "op": "ident->dyn",
+    "accepted": false
+  },
+  {
+    "name": "v31",
+    "kind": "file",
+    "text": "trait Shown: Sized + Copy {}\n",
+    "seed": "trait_two_bounds",
+    "op": "bounds-swap",
+    "accepted": true
+  },
+  {
+    "name": "s_fn_ret_ty",
+    "kind": "file",
+    "text": "fn f() -> u8 { 1 }\n",
+    "seed": "fn_ret_ty",
+    "op": "seed",
+    "accepted": true
+  },
+  {
+    "name": "v32",
+    "kind": "file",
+    "text": "fn f() -> u8 { 'a' }\n",
+    "seed": "fn_ret_ty",
+    "op": "literal->'a'",
+    "accepted": true
+  },
+  {
+    "name": "v33",
+    "kind": "file",
+    "text": "fn f() -> u8 { \"a\" }\n",
+    "seed": "fn_ret_ty",
+    "op": "literal->\"a\"",
+    "accepted": true
+  },
+  {
+    "name": "v34",
+    "kind": "file",
+    "text": "fn f() -> u8 { b'a' }\n",
+    "seed": "fn_ret_ty",
+    "op": "literal->b'a'",
+    "accepted": true
+  },
+  {
+    "name": "v35",
+    "kind": "file",
+    "text": "fn f() -> u8 { b\"a\" }\n",
+    "seed": "fn_ret_ty",
+    "op": "literal->b\"a\"",
+    "accepted": true
+  },
+  {
+    "name": "v36",
+    "kind": "file",
+    "text": "fn f() -> u8 { 1.0 }\n",
+    "seed": "fn_ret_ty",
+    "op": "literal->1.0",
+    "accepted": true
+  },
+  {
+    "name": "v37",
+    "kind": "file",
+    "text": "fn f() -> u8 { true }\n",
+    "seed": "fn_ret_ty",
+    "op": "literal->true",
+    "accepted": true
+  },
+  {
+    "name": "v38",
+    "kind": "file",
+    "text": "fn f() -> u8 ensures { .. } { 1 }\n",
+    "seed": "fn_ret_ty",
+    "op": "clause:ensures",
+    "accepted": true
+  },
+  {
+    "name": "v39",
+    "kind": "file",
+    "text": "fn f() -> u8 requires { .. } { 1 }\n",
+    "seed": "fn_ret_ty",
+    "op": "clause:requires",
+    "accepted": true
+  },
+  {
+    "name": "v40",
+    "kind": "file",
+    "text": "fn f() -> u8 for \"x86-64-v3\" { .. } { 1 }\n",
+    "seed": "fn_ret_ty",
+    "op": "clause:for",
+    "accepted": true
+  },
+  {
+    "name": "v41",
+    "kind": "file",
+    "text": "fn f() -> u8 decreases { .. } { 1 }\n",
+    "seed": "fn_ret_ty",
+    "op": "clause:decreases",
+    "accepted": false
+  },
+  {
+    "name": "v42",
+    "kind": "file",
+    "text": "fn f() -> u8 { #[allow(unreachable_patterns)] 1 }\n",
+    "seed": "fn_ret_ty",
+    "op": "hint-before",
+    "accepted": true
+  },
+  {
+    "name": "s_fn_ret_impl",
+    "kind": "file",
+    "text": "fn f() -> impl Copy { 1 }\n",
+    "seed": "fn_ret_impl",
+    "op": "seed",
+    "accepted": true
+  },
+  {
+    "name": "v43",
+    "kind": "file",
+    "text": "fn f() -> impl Copy { 'a' }\n",
+    "seed": "fn_ret_impl",
+    "op": "literal->'a'",
+    "accepted": true
+  },
+  {
+    "name": "v44",
+    "kind": "file",
+    "text": "fn f() -> impl Copy { \"a\" }\n",
+    "seed": "fn_ret_impl",
+    "op": "literal->\"a\"",
+    "accepted": true
+  },
+  {
+    "name": "v45",
+    "kind": "file",
+    "text": "fn f() -> impl Copy { b'a' }\n",
+    "seed": "fn_ret_impl",
+    "op": "literal->b'a'",
+    "accepted": true
+  },
+  {
+    "name": "v46",
+    "kind": "file",
+    "text": "fn f() -> impl Copy { b\"a\" }\n",
+    "seed": "fn_ret_impl",
+    "op": "literal->b\"a\"",
+    "accepted": true
+  },
+  {
+    "name": "v47",
+    "kind": "file",
+    "text": "fn f() -> impl Copy { 1.0 }\n",
+    "seed": "fn_ret_impl",
+    "op": "literal->1.0",
+    "accepted": true
+  },
+  {
+    "name": "v48",
+    "kind": "file",
+    "text": "fn f() -> impl Copy { true }\n",
+    "seed": "fn_ret_impl",
+    "op": "literal->true",
+    "accepted": true
+  },
+  {
+    "name": "v49",
+    "kind": "file",
+    "text": "fn f() -> impl spec { 1 }\n",
+    "seed": "fn_ret_impl",
+    "op": "ident->spec",
+    "accepted": false
+  },
+  {
+    "name": "v50",
+    "kind": "file",
+    "text": "fn f() -> impl requires { 1 }\n",
+    "seed": "fn_ret_impl",
+    "op": "ident->requires",
+    "accepted": false
+  },
+  {
+    "name": "v51",
+    "kind": "file",
+    "text": "fn f() -> impl ensures { 1 }\n",
+    "seed": "fn_ret_impl",
+    "op": "ident->ensures",
+    "accepted": false
+  },
+  {
+    "name": "v52",
+    "kind": "file",
+    "text": "fn f() -> impl ghost { 1 }\n",
+    "seed": "fn_ret_impl",
+    "op": "ident->ghost",
+    "accepted": false
+  },
+  {
+    "name": "v53",
+    "kind": "file",
+    "text": "fn f() -> impl decreases { 1 }\n",
+    "seed": "fn_ret_impl",
+    "op": "ident->decreases",
+    "accepted": true
+  },
+  {
+    "name": "v54",
+    "kind": "file",
+    "text": "fn f() -> impl proof { 1 }\n",
+    "seed": "fn_ret_impl",
+    "op": "ident->proof",
+    "accepted": true
+  },
+  {
+    "name": "v55",
+    "kind": "file",
+    "text": "fn f() -> impl for { 1 }\n",
+    "seed": "fn_ret_impl",
+    "op": "ident->for",
+    "accepted": false
+  },
+  {
+    "name": "v56",
+    "kind": "file",
+    "text": "fn f() -> impl where { 1 }\n",
+    "seed": "fn_ret_impl",
+    "op": "ident->where",
+    "accepted": true
+  },
+  {
+    "name": "v57",
+    "kind": "file",
+    "text": "fn f() -> impl impl { 1 }\n",
+    "seed": "fn_ret_impl",
+    "op": "ident->impl",
+    "accepted": false
+  },
+  {
+    "name": "v58",
+    "kind": "file",
+    "text": "fn f() -> impl dyn { 1 }\n",
+    "seed": "fn_ret_impl",
+    "op": "ident->dyn",
+    "accepted": false
+  },
+  {
+    "name": "v59",
+    "kind": "file",
+    "text": "fn f() -> impl Copy ensures { .. } { 1 }\n",
+    "seed": "fn_ret_impl",
+    "op": "clause:ensures",
+    "accepted": true
+  },
+  {
+    "name": "v60",
+    "kind": "file",
+    "text": "fn f() -> impl Copy requires { .. } { 1 }\n",
+    "seed": "fn_ret_impl",
+    "op": "clause:requires",
+    "accepted": true
+  },
+  {
+    "name": "v61",
+    "kind": "file",
+    "text": "fn f() -> impl Copy for \"x86-64-v3\" { .. } { 1 }\n",
+    "seed": "fn_ret_impl",
+    "op": "clause:for",
+    "accepted": false
+  },
+  {
+    "name": "v62",
+    "kind": "file",
+    "text": "fn f() -> impl Copy decreases { .. } { 1 }\n",
+    "seed": "fn_ret_impl",
+    "op": "clause:decreases",
+    "accepted": false
+  },
+  {
+    "name": "v63",
+    "kind": "file",
+    "text": "fn f() -> impl Copy { #[allow(unreachable_patterns)] 1 }\n",
+    "seed": "fn_ret_impl",
+    "op": "hint-before",
+    "accepted": true
+  },
+  {
+    "name": "s_fn_ret_impl_two",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + Sized { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "seed",
+    "accepted": true
+  },
+  {
+    "name": "v64",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + Sized { 'a' }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "literal->'a'",
+    "accepted": true
+  },
+  {
+    "name": "v65",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + Sized { \"a\" }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "literal->\"a\"",
+    "accepted": true
+  },
+  {
+    "name": "v66",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + Sized { b'a' }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "literal->b'a'",
+    "accepted": true
+  },
+  {
+    "name": "v67",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + Sized { b\"a\" }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "literal->b\"a\"",
+    "accepted": true
+  },
+  {
+    "name": "v68",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + Sized { 1.0 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "literal->1.0",
+    "accepted": true
+  },
+  {
+    "name": "v69",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + Sized { true }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "literal->true",
+    "accepted": true
+  },
+  {
+    "name": "v70",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + spec { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->spec",
+    "accepted": false
+  },
+  {
+    "name": "v71",
+    "kind": "file",
+    "text": "fn f() -> impl spec + Sized { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->spec",
+    "accepted": true
+  },
+  {
+    "name": "v72",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + requires { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->requires",
+    "accepted": false
+  },
+  {
+    "name": "v73",
+    "kind": "file",
+    "text": "fn f() -> impl requires + Sized { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->requires",
+    "accepted": false
+  },
+  {
+    "name": "v74",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + ensures { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->ensures",
+    "accepted": false
+  },
+  {
+    "name": "v75",
+    "kind": "file",
+    "text": "fn f() -> impl ensures + Sized { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->ensures",
+    "accepted": false
+  },
+  {
+    "name": "v76",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + ghost { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->ghost",
+    "accepted": false
+  },
+  {
+    "name": "v77",
+    "kind": "file",
+    "text": "fn f() -> impl ghost + Sized { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->ghost",
+    "accepted": false
+  },
+  {
+    "name": "v78",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + decreases { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->decreases",
+    "accepted": true
+  },
+  {
+    "name": "v79",
+    "kind": "file",
+    "text": "fn f() -> impl decreases + Sized { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->decreases",
+    "accepted": true
+  },
+  {
+    "name": "v80",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + proof { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->proof",
+    "accepted": true
+  },
+  {
+    "name": "v81",
+    "kind": "file",
+    "text": "fn f() -> impl proof + Sized { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->proof",
+    "accepted": true
+  },
+  {
+    "name": "v82",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + for { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->for",
+    "accepted": false
+  },
+  {
+    "name": "v83",
+    "kind": "file",
+    "text": "fn f() -> impl for + Sized { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->for",
+    "accepted": false
+  },
+  {
+    "name": "v84",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + where { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->where",
+    "accepted": true
+  },
+  {
+    "name": "v85",
+    "kind": "file",
+    "text": "fn f() -> impl where + Sized { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->where",
+    "accepted": false
+  },
+  {
+    "name": "v86",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + impl { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->impl",
+    "accepted": false
+  },
+  {
+    "name": "v87",
+    "kind": "file",
+    "text": "fn f() -> impl impl + Sized { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->impl",
+    "accepted": false
+  },
+  {
+    "name": "v88",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + dyn { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->dyn",
+    "accepted": false
+  },
+  {
+    "name": "v89",
+    "kind": "file",
+    "text": "fn f() -> impl dyn + Sized { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "ident->dyn",
+    "accepted": false
+  },
+  {
+    "name": "v90",
+    "kind": "file",
+    "text": "fn f() -> impl Sized + Copy { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "bounds-swap",
+    "accepted": true
+  },
+  {
+    "name": "v91",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + Sized ensures { .. } { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "clause:ensures",
+    "accepted": true
+  },
+  {
+    "name": "v92",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + Sized requires { .. } { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "clause:requires",
+    "accepted": true
+  },
+  {
+    "name": "v93",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + Sized for \"x86-64-v3\" { .. } { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "clause:for",
+    "accepted": false
+  },
+  {
+    "name": "v94",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + Sized decreases { .. } { 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "clause:decreases",
+    "accepted": false
+  },
+  {
+    "name": "v95",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + Sized { #[allow(unreachable_patterns)] 1 }\n",
+    "seed": "fn_ret_impl_two",
+    "op": "hint-before",
+    "accepted": true
+  },
+  {
+    "name": "s_fn_generic",
+    "kind": "file",
+    "text": "fn f<T: Copy>(x: T) -> T { x }\n",
+    "seed": "fn_generic",
+    "op": "seed",
+    "accepted": true
+  },
+  {
+    "name": "v96",
+    "kind": "file",
+    "text": "fn f<T: spec>(x: T) -> T { x }\n",
+    "seed": "fn_generic",
+    "op": "ident->spec",
+    "accepted": true
+  },
+  {
+    "name": "v97",
+    "kind": "file",
+    "text": "fn f<T: requires>(x: T) -> T { x }\n",
+    "seed": "fn_generic",
+    "op": "ident->requires",
+    "accepted": false
+  },
+  {
+    "name": "v98",
+    "kind": "file",
+    "text": "fn f<T: ensures>(x: T) -> T { x }\n",
+    "seed": "fn_generic",
+    "op": "ident->ensures",
+    "accepted": false
+  },
+  {
+    "name": "v99",
+    "kind": "file",
+    "text": "fn f<T: ghost>(x: T) -> T { x }\n",
+    "seed": "fn_generic",
+    "op": "ident->ghost",
+    "accepted": false
+  },
+  {
+    "name": "v100",
+    "kind": "file",
+    "text": "fn f<T: decreases>(x: T) -> T { x }\n",
+    "seed": "fn_generic",
+    "op": "ident->decreases",
+    "accepted": true
+  },
+  {
+    "name": "v101",
+    "kind": "file",
+    "text": "fn f<T: proof>(x: T) -> T { x }\n",
+    "seed": "fn_generic",
+    "op": "ident->proof",
+    "accepted": true
+  },
+  {
+    "name": "v102",
+    "kind": "file",
+    "text": "fn f<T: for>(x: T) -> T { x }\n",
+    "seed": "fn_generic",
+    "op": "ident->for",
+    "accepted": false
+  },
+  {
+    "name": "v103",
+    "kind": "file",
+    "text": "fn f<T: where>(x: T) -> T { x }\n",
+    "seed": "fn_generic",
+    "op": "ident->where",
+    "accepted": false
+  },
+  {
+    "name": "v104",
+    "kind": "file",
+    "text": "fn f<T: impl>(x: T) -> T { x }\n",
+    "seed": "fn_generic",
+    "op": "ident->impl",
+    "accepted": false
+  },
+  {
+    "name": "v105",
+    "kind": "file",
+    "text": "fn f<T: dyn>(x: T) -> T { x }\n",
+    "seed": "fn_generic",
+    "op": "ident->dyn",
+    "accepted": false
+  },
+  {
+    "name": "v106",
+    "kind": "file",
+    "text": "fn f<T: Copy>(x: T) -> T ensures { .. } { x }\n",
+    "seed": "fn_generic",
+    "op": "clause:ensures",
+    "accepted": true
+  },
+  {
+    "name": "v107",
+    "kind": "file",
+    "text": "fn f<T: Copy>(x: T) -> T requires { .. } { x }\n",
+    "seed": "fn_generic",
+    "op": "clause:requires",
+    "accepted": true
+  },
+  {
+    "name": "v108",
+    "kind": "file",
+    "text": "fn f<T: Copy>(x: T) -> T for \"x86-64-v3\" { .. } { x }\n",
+    "seed": "fn_generic",
+    "op": "clause:for",
+    "accepted": true
+  },
+  {
+    "name": "v109",
+    "kind": "file",
+    "text": "fn f<T: Copy>(x: T) -> T decreases { .. } { x }\n",
+    "seed": "fn_generic",
+    "op": "clause:decreases",
+    "accepted": false
+  },
+  {
+    "name": "s_fn_where",
+    "kind": "file",
+    "text": "fn f<T>(x: T) -> T where T: Copy { x }\n",
+    "seed": "fn_where",
+    "op": "seed",
+    "accepted": true
+  },
+  {
+    "name": "v110",
+    "kind": "file",
+    "text": "fn f<T>(x: T) -> T where T: spec { x }\n",
+    "seed": "fn_where",
+    "op": "ident->spec",
+    "accepted": false
+  },
+  {
+    "name": "v111",
+    "kind": "file",
+    "text": "fn f<T>(x: T) -> T where T: requires { x }\n",
+    "seed": "fn_where",
+    "op": "ident->requires",
+    "accepted": false
+  },
+  {
+    "name": "v112",
+    "kind": "file",
+    "text": "fn f<T>(x: T) -> T where T: ensures { x }\n",
+    "seed": "fn_where",
+    "op": "ident->ensures",
+    "accepted": false
+  },
+  {
+    "name": "v113",
+    "kind": "file",
+    "text": "fn f<T>(x: T) -> T where T: ghost { x }\n",
+    "seed": "fn_where",
+    "op": "ident->ghost",
+    "accepted": false
+  },
+  {
+    "name": "v114",
+    "kind": "file",
+    "text": "fn f<T>(x: T) -> T where T: decreases { x }\n",
+    "seed": "fn_where",
+    "op": "ident->decreases",
+    "accepted": true
+  },
+  {
+    "name": "v115",
+    "kind": "file",
+    "text": "fn f<T>(x: T) -> T where T: proof { x }\n",
+    "seed": "fn_where",
+    "op": "ident->proof",
+    "accepted": true
+  },
+  {
+    "name": "v116",
+    "kind": "file",
+    "text": "fn f<T>(x: T) -> T where T: for { x }\n",
+    "seed": "fn_where",
+    "op": "ident->for",
+    "accepted": false
+  },
+  {
+    "name": "v117",
+    "kind": "file",
+    "text": "fn f<T>(x: T) -> T where T: where { x }\n",
+    "seed": "fn_where",
+    "op": "ident->where",
+    "accepted": false
+  },
+  {
+    "name": "v118",
+    "kind": "file",
+    "text": "fn f<T>(x: T) -> T where T: impl { x }\n",
+    "seed": "fn_where",
+    "op": "ident->impl",
+    "accepted": false
+  },
+  {
+    "name": "v119",
+    "kind": "file",
+    "text": "fn f<T>(x: T) -> T where T: dyn { x }\n",
+    "seed": "fn_where",
+    "op": "ident->dyn",
+    "accepted": false
+  },
+  {
+    "name": "v120",
+    "kind": "file",
+    "text": "fn f<T>(x: T) -> T where T: Copy ensures { .. } { x }\n",
+    "seed": "fn_where",
+    "op": "clause:ensures",
+    "accepted": true
+  },
+  {
+    "name": "v121",
+    "kind": "file",
+    "text": "fn f<T>(x: T) -> T where T: Copy requires { .. } { x }\n",
+    "seed": "fn_where",
+    "op": "clause:requires",
+    "accepted": true
+  },
+  {
+    "name": "v122",
+    "kind": "file",
+    "text": "fn f<T>(x: T) -> T where T: Copy for \"x86-64-v3\" { .. } { x }\n",
+    "seed": "fn_where",
+    "op": "clause:for",
+    "accepted": false
+  },
+  {
+    "name": "v123",
+    "kind": "file",
+    "text": "fn f<T>(x: T) -> T where T: Copy decreases { .. } { x }\n",
+    "seed": "fn_where",
+    "op": "clause:decreases",
+    "accepted": false
+  },
+  {
+    "name": "s_match_int",
+    "kind": "body",
+    "text": "{ match c { 1 => 1, _ => 0, } }",
+    "seed": "match_int",
+    "op": "seed",
+    "accepted": true
+  },
+  {
+    "name": "v124",
+    "kind": "body",
+    "text": "{ match c { 'a' => 1, _ => 0, } }",
+    "seed": "match_int",
+    "op": "literal->'a'",
+    "accepted": true
+  },
+  {
+    "name": "v125",
+    "kind": "body",
+    "text": "{ match c { 1 => 'a', _ => 0, } }",
+    "seed": "match_int",
+    "op": "literal->'a'",
+    "accepted": true
+  },
+  {
+    "name": "v126",
+    "kind": "body",
+    "text": "{ match c { \"a\" => 1, _ => 0, } }",
+    "seed": "match_int",
+    "op": "literal->\"a\"",
+    "accepted": true
+  },
+  {
+    "name": "v127",
+    "kind": "body",
+    "text": "{ match c { 1 => \"a\", _ => 0, } }",
+    "seed": "match_int",
+    "op": "literal->\"a\"",
+    "accepted": true
+  },
+  {
+    "name": "v128",
+    "kind": "body",
+    "text": "{ match c { b'a' => 1, _ => 0, } }",
+    "seed": "match_int",
+    "op": "literal->b'a'",
+    "accepted": true
+  },
+  {
+    "name": "v129",
+    "kind": "body",
+    "text": "{ match c { 1 => b'a', _ => 0, } }",
+    "seed": "match_int",
+    "op": "literal->b'a'",
+    "accepted": true
+  },
+  {
+    "name": "v130",
+    "kind": "body",
+    "text": "{ match c { b\"a\" => 1, _ => 0, } }",
+    "seed": "match_int",
+    "op": "literal->b\"a\"",
+    "accepted": true
+  },
+  {
+    "name": "v131",
+    "kind": "body",
+    "text": "{ match c { 1 => b\"a\", _ => 0, } }",
+    "seed": "match_int",
+    "op": "literal->b\"a\"",
+    "accepted": true
+  },
+  {
+    "name": "v132",
+    "kind": "body",
+    "text": "{ match c { 1.0 => 1, _ => 0, } }",
+    "seed": "match_int",
+    "op": "literal->1.0",
+    "accepted": true
+  },
+  {
+    "name": "v133",
+    "kind": "body",
+    "text": "{ match c { 1 => 1.0, _ => 0, } }",
+    "seed": "match_int",
+    "op": "literal->1.0",
+    "accepted": true
+  },
+  {
+    "name": "v134",
+    "kind": "body",
+    "text": "{ match c { true => 1, _ => 0, } }",
+    "seed": "match_int",
+    "op": "literal->true",
+    "accepted": true
+  },
+  {
+    "name": "v135",
+    "kind": "body",
+    "text": "{ match c { 1 => true, _ => 0, } }",
+    "seed": "match_int",
+    "op": "literal->true",
+    "accepted": true
+  },
+  {
+    "name": "v136",
+    "kind": "body",
+    "text": "{ match c { #[allow(unreachable_patterns)] 1 => 1, _ => 0, } }",
+    "seed": "match_int",
+    "op": "hint-before",
+    "accepted": true
+  },
+  {
+    "name": "v137",
+    "kind": "body",
+    "text": "{ match c { #[allow(unreachable_patterns)] 'a' => 1, _ => 0, } }",
+    "seed": "match_int",
+    "op": "hint+arm-literal->'a'",
+    "accepted": false
+  },
+  {
+    "name": "v138",
+    "kind": "body",
+    "text": "{ match c { #[allow(unreachable_patterns)] \"a\" => 1, _ => 0, } }",
+    "seed": "match_int",
+    "op": "hint+arm-literal->\"a\"",
+    "accepted": false
+  },
+  {
+    "name": "v139",
+    "kind": "body",
+    "text": "{ match c { #[allow(unreachable_patterns)] b'a' => 1, _ => 0, } }",
+    "seed": "match_int",
+    "op": "hint+arm-literal->b'a'",
+    "accepted": false
+  },
+  {
+    "name": "v140",
+    "kind": "body",
+    "text": "{ match c { #[allow(unreachable_patterns)] b\"a\" => 1, _ => 0, } }",
+    "seed": "match_int",
+    "op": "hint+arm-literal->b\"a\"",
+    "accepted": false
+  },
+  {
+    "name": "v141",
+    "kind": "body",
+    "text": "{ match c { #[allow(unreachable_patterns)] 1.0 => 1, _ => 0, } }",
+    "seed": "match_int",
+    "op": "hint+arm-literal->1.0",
+    "accepted": true
+  },
+  {
+    "name": "v142",
+    "kind": "body",
+    "text": "{ match c { #[allow(unreachable_patterns)] true => 1, _ => 0, } }",
+    "seed": "match_int",
+    "op": "hint+arm-literal->true",
+    "accepted": true
+  },
+  {
+    "name": "s_let_int",
+    "kind": "body",
+    "text": "{ let x = 1; x }",
+    "seed": "let_int",
+    "op": "seed",
+    "accepted": true
+  },
+  {
+    "name": "v143",
+    "kind": "body",
+    "text": "{ let x = 'a'; x }",
+    "seed": "let_int",
+    "op": "literal->'a'",
+    "accepted": true
+  },
+  {
+    "name": "v144",
+    "kind": "body",
+    "text": "{ let x = \"a\"; x }",
+    "seed": "let_int",
+    "op": "literal->\"a\"",
+    "accepted": true
+  },
+  {
+    "name": "v145",
+    "kind": "body",
+    "text": "{ let x = b'a'; x }",
+    "seed": "let_int",
+    "op": "literal->b'a'",
+    "accepted": true
+  },
+  {
+    "name": "v146",
+    "kind": "body",
+    "text": "{ let x = b\"a\"; x }",
+    "seed": "let_int",
+    "op": "literal->b\"a\"",
+    "accepted": true
+  },
+  {
+    "name": "v147",
+    "kind": "body",
+    "text": "{ let x = 1.0; x }",
+    "seed": "let_int",
+    "op": "literal->1.0",
+    "accepted": true
+  },
+  {
+    "name": "v148",
+    "kind": "body",
+    "text": "{ let x = true; x }",
+    "seed": "let_int",
+    "op": "literal->true",
+    "accepted": true
+  },
+  {
+    "name": "s_call_int",
+    "kind": "body",
+    "text": "{ f(1) }",
+    "seed": "call_int",
+    "op": "seed",
+    "accepted": true
+  },
+  {
+    "name": "v149",
+    "kind": "body",
+    "text": "{ f('a') }",
+    "seed": "call_int",
+    "op": "literal->'a'",
+    "accepted": true
+  },
+  {
+    "name": "v150",
+    "kind": "body",
+    "text": "{ f(\"a\") }",
+    "seed": "call_int",
+    "op": "literal->\"a\"",
+    "accepted": true
+  },
+  {
+    "name": "v151",
+    "kind": "body",
+    "text": "{ f(b'a') }",
+    "seed": "call_int",
+    "op": "literal->b'a'",
+    "accepted": true
+  },
+  {
+    "name": "v152",
+    "kind": "body",
+    "text": "{ f(b\"a\") }",
+    "seed": "call_int",
+    "op": "literal->b\"a\"",
+    "accepted": true
+  },
+  {
+    "name": "v153",
+    "kind": "body",
+    "text": "{ f(1.0) }",
+    "seed": "call_int",
+    "op": "literal->1.0",
+    "accepted": true
+  },
+  {
+    "name": "v154",
+    "kind": "body",
+    "text": "{ f(true) }",
+    "seed": "call_int",
+    "op": "literal->true",
+    "accepted": true
+  },
+  {
+    "name": "s_if_int",
+    "kind": "body",
+    "text": "{ if c { 1 } else { 0 } }",
+    "seed": "if_int",
+    "op": "seed",
+    "accepted": true
+  },
+  {
+    "name": "v155",
+    "kind": "body",
+    "text": "{ if c { 'a' } else { 0 } }",
+    "seed": "if_int",
+    "op": "literal->'a'",
+    "accepted": true
+  },
+  {
+    "name": "v156",
+    "kind": "body",
+    "text": "{ if c { \"a\" } else { 0 } }",
+    "seed": "if_int",
+    "op": "literal->\"a\"",
+    "accepted": true
+  },
+  {
+    "name": "v157",
+    "kind": "body",
+    "text": "{ if c { b'a' } else { 0 } }",
+    "seed": "if_int",
+    "op": "literal->b'a'",
+    "accepted": true
+  },
+  {
+    "name": "v158",
+    "kind": "body",
+    "text": "{ if c { b\"a\" } else { 0 } }",
+    "seed": "if_int",
+    "op": "literal->b\"a\"",
+    "accepted": true
+  },
+  {
+    "name": "v159",
+    "kind": "body",
+    "text": "{ if c { 1.0 } else { 0 } }",
+    "seed": "if_int",
+    "op": "literal->1.0",
+    "accepted": true
+  },
+  {
+    "name": "v160",
+    "kind": "body",
+    "text": "{ if c { true } else { 0 } }",
+    "seed": "if_int",
+    "op": "literal->true",
+    "accepted": true
+  },
+  {
+    "name": "v161",
+    "kind": "body",
+    "text": "{ if c { #[allow(unreachable_patterns)] 1 } else { 0 } }",
+    "seed": "if_int",
+    "op": "hint-before",
+    "accepted": true
+  }
+]

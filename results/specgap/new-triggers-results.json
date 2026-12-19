@@ -1,0 +1,56 @@
+[
+  {
+    "name": "n1_plus_spec",
+    "kind": "file",
+    "text": "trait Shown: Copy + spec {}\n",
+    "accepted": false
+  },
+  {
+    "name": "n1_control",
+    "kind": "file",
+    "text": "trait Shown: Copy + spec + Sized {}\n",
+    "accepted": true
+  },
+  {
+    "name": "n2_impl_spec",
+    "kind": "file",
+    "text": "fn f() -> impl spec { 1 }\n",
+    "accepted": false
+  },
+  {
+    "name": "n2_control",
+    "kind": "file",
+    "text": "fn f() -> impl spec + Sized { 1 }\n",
+    "accepted": true
+  },
+  {
+    "name": "n3_impl_plus_spec",
+    "kind": "file",
+    "text": "fn f() -> impl Copy + spec { 1 }\n",
+    "accepted": false
+  },
+  {
+    "name": "n4_where_spec",
+    "kind": "file",
+    "text": "fn f<T>(x: T) -> T where T: spec { x }\n",
+    "accepted": false
+  },
+  {
+    "name": "n4_control",
+    "kind": "file",
+    "text": "fn f<T>(x: T) -> T where T: spec + Sized { x }\n",
+    "accepted": true
+  },
+  {
+    "name": "n5_where_for",
+    "kind": "file",
+    "text": "fn f<T>(x: T) -> T where T: Copy for \"x86-64-v3\" { .. } { x }\n",
+    "accepted": false
+  },
+  {
+    "name": "n5_control",
+    "kind": "file",
+    "text": "fn f<T>(x: T) -> T where T: Copy ensures { .. } { x }\n",
+    "accepted": true
+  }
+]

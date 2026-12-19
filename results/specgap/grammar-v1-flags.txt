@@ -1,0 +1,19 @@
+seeds: {'trait_one_bound': True, 'trait_two_bounds': True, 'fn_ret_ty': True, 'fn_ret_impl': True, 'fn_ret_impl_two': True, 'fn_generic': True, 'fn_where': True, 'match_int': True, 'let_int': True, 'call_int': True, 'if_int': True}
+did not compute: 0
+variants: 161, flagged: 16
+  [clause:for] seed=fn_ret_impl: 'fn f() -> impl Copy for "x86-64-v3" { .. } { 1 }\n'
+  [clause:for] seed=fn_ret_impl_two: 'fn f() -> impl Copy + Sized for "x86-64-v3" { .. } { 1 }\n'
+  [clause:for] seed=fn_where: 'fn f<T>(x: T) -> T where T: Copy for "x86-64-v3" { .. } { x }\n'
+  [hint+arm-literal->"a"] seed=match_int: '{ match c { #[allow(unreachable_patterns)] "a" => 1, _ => 0, } }'
+  [hint+arm-literal->'a'] seed=match_int: "{ match c { #[allow(unreachable_patterns)] 'a' => 1, _ => 0, } }"
+  [hint+arm-literal->b"a"] seed=match_int: '{ match c { #[allow(unreachable_patterns)] b"a" => 1, _ => 0, } }'
+  [hint+arm-literal->b'a'] seed=match_int: "{ match c { #[allow(unreachable_patterns)] b'a' => 1, _ => 0, } }"
+  [ident->spec] seed=trait_one_bound: 'trait Shown: spec {}\n'
+  [ident->spec] seed=trait_two_bounds: 'trait Shown: Copy + spec {}\n'
+  [ident->spec] seed=fn_ret_impl: 'fn f() -> impl spec { 1 }\n'
+  [ident->spec] seed=fn_ret_impl_two: 'fn f() -> impl Copy + spec { 1 }\n'
+  [ident->spec] seed=fn_where: 'fn f<T>(x: T) -> T where T: spec { x }\n'
+  [ident->where] seed=trait_two_bounds: 'trait Shown: where + Sized {}\n'
+  [ident->where] seed=fn_ret_impl_two: 'fn f() -> impl where + Sized { 1 }\n'
+  [ident->where] seed=fn_generic: 'fn f<T: where>(x: T) -> T { x }\n'
+  [ident->where] seed=fn_where: 'fn f<T>(x: T) -> T where T: where { x }\n'
