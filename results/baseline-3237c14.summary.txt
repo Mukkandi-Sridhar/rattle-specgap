@@ -1,0 +1,44 @@
+fixtures: 2293  runs: 6879
+[both] {'accept': 1114, 'reject': 1179}; verdict matches header 2291/2293; kind matches header 1125/1177 (52 printed no kind); sum 56.9s, max 0.19s
+    header mismatch: accept/core/OwnConstructorNamedPrimTwin.core.antt: antt-core: "/home/user/src/rattle/antt/fixtures/accept/core/OwnConstructorNamedPrimTwin.core.antt": Prim: no input may declare a name under Prim
+    header mismatch: accept/core/UsersNameUnderPrimTwin.core.antt: antt-core: "/home/user/src/rattle/antt/fixtures/accept/core/UsersNameUnderPrimTwin.core.antt": "Prim.foo": no input may declare a name under Prim
+[new] {'accept': 1114, 'reject': 1179}; verdict matches header 2291/2293; kind matches header 1125/1177 (52 printed no kind); sum 42.9s, max 0.14s
+    header mismatch: accept/core/OwnConstructorNamedPrimTwin.core.antt: antt-core: "/home/user/src/rattle/antt/fixtures/accept/core/OwnConstructorNamedPrimTwin.core.antt": Prim: no input may declare a name under Prim
+    header mismatch: accept/core/UsersNameUnderPrimTwin.core.antt: antt-core: "/home/user/src/rattle/antt/fixtures/accept/core/UsersNameUnderPrimTwin.core.antt": "Prim.foo": no input may declare a name under Prim
+[proved] {'accept': 1114, 'reject': 1179}; verdict matches header 2291/2293; kind matches header 1107/1177 (52 printed no kind); sum 45.5s, max 0.44s
+    header mismatch: accept/core/OwnConstructorNamedPrimTwin.core.antt: antt-core: "/home/user/src/rattle/antt/fixtures/accept/core/OwnConstructorNamedPrimTwin.core.antt": Prim: no input may declare a name under Prim
+    header mismatch: accept/core/UsersNameUnderPrimTwin.core.antt: antt-core: "/home/user/src/rattle/antt/fixtures/accept/core/UsersNameUnderPrimTwin.core.antt": "Prim.foo": no input may declare a name under Prim
+new vs proved verdict disagreements: 0
+both reject, different kind: 18; different item: 0
+    reject/cubical/ACofibrationVariableWhereATermIsWanted.core.antt: new=ExpectedDimension proved=TypeMismatch
+    reject/cubical/ACofibrationWhereATermIsWanted.core.antt: new=ExpectedCofibration proved=TypeMismatch
+    reject/cubical/ALineThatIsATypeAtItsEndsAlone.core.antt: new=NotKan proved=ExpectedType
+    reject/cubical/HcomAtATermThatIsNoType.core.antt: new=NotKan proved=ExpectedType
+    reject/cubical/SystemOfTypesOneSort.core.antt: new=ExpectedType proved=TypeMismatch
+    reject/cubical/SystemOfTypesUniverses.core.antt: new=BoundaryMismatch proved=TypeMismatch
+    reject/cubical/SystemOfTypesWhoseDisjointFacesDifferInSort.core.antt: new=ExpectedType proved=CannotInfer
+    reject/hits/DeadTubeInFieldTypeLive.core.antt: new=ExpectedDimension proved=TypeMismatch
+    reject/indexed-families/ATcoeAlongASortShortOfItsParameters.core.antt: new=ExpectedDataType proved=IndexMismatch
+    reject/indexed-families/TcoeLineAppliedToTheFirstOfItsTwoIndices.core.antt: new=ExpectedDataType proved=IndexMismatch
+    reject/indexed-families/TcoeLineFullyApplied.core.antt: new=ExpectedDataType proved=IndexMismatch
+    reject/theory/J4AnArgumentThatIsNoCofibration.core.antt: new=ExpectedCofibration proved=TypeMismatch
+    reject/universe/ABoxAtACompositeTypeOfOtherEnds.core.antt: new=ExpectedComposite proved=AnnotationMismatch
+    reject/universe/ABoxOfWhichAFaceHoldsAgainstNoCompositeType.core.antt: new=TypeMismatch proved=AnnotationMismatch
+    reject/universe/ABoxOfWhichAFaceHoldsOnACompositeTypeAgainstOneOfOtherEnds.core.antt: new=TypeMismatch proved=AnnotationMismatch
+    reject/universe/ABoxWhoseEndsMeetAtAnotherType.core.antt: new=TypeMismatch proved=AnnotationMismatch
+    reject/universe/ABoxWhoseEndsMeetOnACompositeType.core.antt: new=TypeMismatch proved=AnnotationMismatch
+    reject/universe/AnOpenBoxAtNoCompositeType.core.antt: new=ExpectedComposite proved=AnnotationMismatch
+per area: fixtures / new-vs-proved disagreements
+    axioms                32 0
+    core                 288 0
+    cube                   2 0
+    cubical              593 0
+    eliminators           28 0
+    evaluation           100 0
+    hits                 226 0
+    indexed-families     189 0
+    kan-data              50 0
+    sealed                92 0
+    signatures           115 0
+    theory               353 0
+    universe             225 0
