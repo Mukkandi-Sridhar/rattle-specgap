@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "rattle-specgap: differential testing of AnTT's fast and proved kernels"
+authors:
+  - family-names: Sridhar
+    given-names: Mukkandi
+version: 0.1.0
+date-released: 2026-12-19
+license: Apache-2.0
+repository-code: "https://github.com/Mukkandi-Sridhar/rattle-specgap"
+keywords:
+  - anthropic-rattle
+  - antt
+  - formal-verification
+  - proof-assistant
+  - differential-testing
+  - fuzzing
