@@ -1,0 +1,22 @@
+[
+ {"name": "pay", "sig": "method Pay(balance: int, amount: int) returns (ok: bool, newBalance: int)",
+  "weak": ["requires amount >= 0", "ensures ok ==> amount <= balance && newBalance == balance - amount", "ensures !ok ==> newBalance == balance"],
+  "strong_extra": ["ensures ok <==> amount <= balance"],
+  "degenerate": {"always_reject": "ok := false; newBalance := balance;", "always_accept": "ok := true; newBalance := balance - amount;", "ignore_amount": "ok := false; newBalance := 0;"},
+  "honest": "if amount <= balance { ok := true; newBalance := balance - amount; } else { ok := false; newBalance := balance; }"},
+ {"name": "sort", "sig": "method Sort(a: seq<int>) returns (b: seq<int>)",
+  "weak": ["ensures forall i, j :: 0 <= i < j < |b| ==> b[i] <= b[j]"],
+  "strong_extra": ["ensures multiset(b) == multiset(a)"],
+  "degenerate": {"empty": "b := [];", "identity": "b := a;", "constant": "b := [0];"},
+  "honest": "b := []; var rest := a; while |rest| > 0 invariant multiset(b) + multiset(rest) == multiset(a) invariant forall i, j :: 0 <= i < j < |b| ==> b[i] <= b[j] invariant forall i, k :: 0 <= i < |b| && 0 <= k < |rest| ==> b[i] <= rest[k] decreases |rest| { var m := 0; var k := 1; while k < |rest| invariant 0 <= m < |rest| && 1 <= k <= |rest| invariant forall t :: 0 <= t < k ==> rest[m] <= rest[t] { if rest[k] < rest[m] { m := k; } k := k + 1; } b := b + [rest[m]]; assert rest == rest[..m] + [rest[m]] + rest[m+1..]; rest := rest[..m] + rest[m+1..]; }"},
+ {"name": "find", "sig": "method Find(a: seq<int>, x: int) returns (i: int)",
+  "weak": ["ensures i == -1 || (0 <= i < |a| && a[i] == x)"],
+  "strong_extra": ["ensures i == -1 ==> x !in a"],
+  "degenerate": {"always_missing": "i := -1;", "first": "i := 0;", "ignore_x": "i := if |a| > 0 then 0 else -1;"},
+  "honest": "i := 0; while i < |a| invariant 0 <= i <= |a| invariant x !in a[..i] { if a[i] == x { return; } i := i + 1; } i := -1;"},
+ {"name": "max", "sig": "method Max(a: seq<int>) returns (m: int)",
+  "weak": ["requires |a| > 0", "ensures forall k :: 0 <= k < |a| ==> a[k] <= m"],
+  "strong_extra": ["ensures m in a"],
+  "degenerate": {"first": "m := a[0];", "constant": "m := 0;", "last": "m := a[|a| - 1];"},
+  "honest": "m := a[0]; var k := 1; while k < |a| invariant 1 <= k <= |a| invariant m in a invariant forall t :: 0 <= t < k ==> a[t] <= m { if a[k] > m { m := a[k]; } k := k + 1; }"}
+]

@@ -1,0 +1,290 @@
+[
+  {
+    "spec": "pay",
+    "contract": "weak",
+    "impl": "always_reject",
+    "verifies": true,
+    "last": [
+      "Dafny program verifier finished with 1 verified, 0 errors"
+    ]
+  },
+  {
+    "spec": "pay",
+    "contract": "weak",
+    "impl": "always_accept",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 0 verified, 1 error"
+    ]
+  },
+  {
+    "spec": "pay",
+    "contract": "weak",
+    "impl": "ignore_amount",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 0 verified, 1 error"
+    ]
+  },
+  {
+    "spec": "pay",
+    "contract": "weak",
+    "impl": "honest",
+    "verifies": true,
+    "last": [
+      "Dafny program verifier finished with 1 verified, 0 errors"
+    ]
+  },
+  {
+    "spec": "pay",
+    "contract": "strong",
+    "impl": "always_reject",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 0 verified, 1 error"
+    ]
+  },
+  {
+    "spec": "pay",
+    "contract": "strong",
+    "impl": "always_accept",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 0 verified, 1 error"
+    ]
+  },
+  {
+    "spec": "pay",
+    "contract": "strong",
+    "impl": "ignore_amount",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 0 verified, 2 errors"
+    ]
+  },
+  {
+    "spec": "pay",
+    "contract": "strong",
+    "impl": "honest",
+    "verifies": true,
+    "last": [
+      "Dafny program verifier finished with 1 verified, 0 errors"
+    ]
+  },
+  {
+    "spec": "sort",
+    "contract": "weak",
+    "impl": "empty",
+    "verifies": true,
+    "last": [
+      "Dafny program verifier finished with 2 verified, 0 errors"
+    ]
+  },
+  {
+    "spec": "sort",
+    "contract": "weak",
+    "impl": "identity",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 1 verified, 1 error"
+    ]
+  },
+  {
+    "spec": "sort",
+    "contract": "weak",
+    "impl": "constant",
+    "verifies": true,
+    "last": [
+      "Dafny program verifier finished with 2 verified, 0 errors"
+    ]
+  },
+  {
+    "spec": "sort",
+    "contract": "weak",
+    "impl": "honest",
+    "verifies": true,
+    "last": [
+      "Dafny program verifier finished with 2 verified, 0 errors"
+    ]
+  },
+  {
+    "spec": "sort",
+    "contract": "strong",
+    "impl": "empty",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 1 verified, 1 error"
+    ]
+  },
+  {
+    "spec": "sort",
+    "contract": "strong",
+    "impl": "identity",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 1 verified, 1 error"
+    ]
+  },
+  {
+    "spec": "sort",
+    "contract": "strong",
+    "impl": "constant",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 1 verified, 1 error"
+    ]
+  },
+  {
+    "spec": "sort",
+    "contract": "strong",
+    "impl": "honest",
+    "verifies": true,
+    "last": [
+      "Dafny program verifier finished with 2 verified, 0 errors"
+    ]
+  },
+  {
+    "spec": "find",
+    "contract": "weak",
+    "impl": "always_missing",
+    "verifies": true,
+    "last": [
+      "Dafny program verifier finished with 2 verified, 0 errors"
+    ]
+  },
+  {
+    "spec": "find",
+    "contract": "weak",
+    "impl": "first",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 1 verified, 1 error"
+    ]
+  },
+  {
+    "spec": "find",
+    "contract": "weak",
+    "impl": "ignore_x",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 1 verified, 1 error"
+    ]
+  },
+  {
+    "spec": "find",
+    "contract": "weak",
+    "impl": "honest",
+    "verifies": true,
+    "last": [
+      "Dafny program verifier finished with 2 verified, 0 errors"
+    ]
+  },
+  {
+    "spec": "find",
+    "contract": "strong",
+    "impl": "always_missing",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 1 verified, 1 error"
+    ]
+  },
+  {
+    "spec": "find",
+    "contract": "strong",
+    "impl": "first",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 1 verified, 1 error"
+    ]
+  },
+  {
+    "spec": "find",
+    "contract": "strong",
+    "impl": "ignore_x",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 1 verified, 1 error"
+    ]
+  },
+  {
+    "spec": "find",
+    "contract": "strong",
+    "impl": "honest",
+    "verifies": true,
+    "last": [
+      "Dafny program verifier finished with 2 verified, 0 errors"
+    ]
+  },
+  {
+    "spec": "max",
+    "contract": "weak",
+    "impl": "first",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 1 verified, 1 error"
+    ]
+  },
+  {
+    "spec": "max",
+    "contract": "weak",
+    "impl": "constant",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 1 verified, 1 error"
+    ]
+  },
+  {
+    "spec": "max",
+    "contract": "weak",
+    "impl": "last",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 1 verified, 1 error"
+    ]
+  },
+  {
+    "spec": "max",
+    "contract": "weak",
+    "impl": "honest",
+    "verifies": true,
+    "last": [
+      "Dafny program verifier finished with 2 verified, 0 errors"
+    ]
+  },
+  {
+    "spec": "max",
+    "contract": "strong",
+    "impl": "first",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 1 verified, 1 error"
+    ]
+  },
+  {
+    "spec": "max",
+    "contract": "strong",
+    "impl": "constant",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 1 verified, 2 errors"
+    ]
+  },
+  {
+    "spec": "max",
+    "contract": "strong",
+    "impl": "last",
+    "verifies": false,
+    "last": [
+      "Dafny program verifier finished with 1 verified, 1 error"
+    ]
+  },
+  {
+    "spec": "max",
+    "contract": "strong",
+    "impl": "honest",
+    "verifies": true,
+    "last": [
+      "Dafny program verifier finished with 2 verified, 0 errors"
+    ]
+  }
+]
