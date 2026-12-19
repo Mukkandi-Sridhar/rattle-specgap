@@ -1,0 +1,31 @@
+mutants: 31882  kernels: new, proved
+verdict tuples (new, proved):
+    ('reject', 'reject'): 29337
+    ('accept', 'accept'): 2545
+splits: 0
+all reject: 29337; of those, different kind: 301, different item: 0
+by area: mutants / all accept / splits
+    axioms                 358     46 0
+    core                  3955    239 0
+    cube                    27      2 0
+    cubical               8478    758 0
+    eliminators            450     21 0
+    evaluation            1603    126 0
+    hits                  3209    296 0
+    indexed-families      2758    185 0
+    kan-data               834     88 0
+    sealed                1220    104 0
+    signatures            1295    140 0
+    theory                4233    359 0
+    universe              3462    181 0
+by operator (counted once per mutant it took part in): mutants / all accept
+    dim_flip           12208   1076
+    seal                9656    374
+    level               9004    643
+    face_flip           4975    338
+    kan_swap            3344    211
+    rename              2405     49
+    lambda_swap         2363    172
+    connective          1475    131
+    unseal              1124    373
+kernel seconds summed: new 872s, proved 904s
