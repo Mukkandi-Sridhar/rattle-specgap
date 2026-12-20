@@ -1,35 +1,45 @@
 # rattle-specgap
 
-**Testing Anthropic's Rattle and its AnTT proof checker.** 47,872 mutated programs through AnTT's fast kernel and its proved kernel with 0 disagreements, plus a grammar-spec fuzzer that finds all three known bugs in Rattle's verified parser spec on its own.
+**Differential testing and spec-gap audit of Anthropic's Rattle language and its AnTT proof checker.**
 
 [![CI](https://github.com/Mukkandi-Sridhar/rattle-specgap/actions/workflows/ci.yml/badge.svg)](https://github.com/Mukkandi-Sridhar/rattle-specgap/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Rattle commit 3237c14](https://img.shields.io/badge/Rattle-3237c14-orange.svg)](https://github.com/anthropics/rattle/commit/3237c1496bb7566637d2bacf51c67d8c984d4e56)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
 
+| 47,872 | 0 | 2,293 | 3 of 3 |
+|:---:|:---:|:---:|:---:|
+| mutated programs run through both AnTT kernels | disagreements between the kernels | AnTT core fixtures checked as a baseline | known Rattle grammar-spec bugs found again by the fuzzer, plus 5 new inputs |
+
 ![0 mistakes found in the code checker of Anthropic's Rattle after 47,872 attempts](docs/assets/social-preview.png)
 
-rattle-specgap is an independent audit of [Rattle](https://github.com/anthropics/rattle), Anthropic's formally verified, Rust-like systems language, and of AnTT, the proof assistant that checks every Rattle proof. It does two things:
+## What this is
 
-1. **KernelDiff:** differential testing and mutation fuzzing of AnTT's fast kernel against its slow kernel, whose rules are proved sound in Lean via Aeneas.
-2. **SpecGap:** fuzzing Rattle's verified grammar spec for places where the spec refuses programs its authors meant to accept.
+[Rattle](https://github.com/anthropics/rattle) is Anthropic's formally verified, Rust-like systems language, released on 17 December 2026 as a research preview. Every proof in Rattle is checked by AnTT, a proof assistant with two kernels: a fast one that `antt check` trusts, and a slow one whose rules are proved sound in Lean via [Aeneas](https://github.com/AeneasVerif/aeneas).
 
-## At a glance
+A proof is only as good as the checker that accepts it and the spec it proves. This repo tests both:
 
-| What was tested | Result |
-|---|---|
-| AnTT's 2,293 core fixtures, fast kernel vs proved kernel | **0** disagreements |
-| 47,872 mutants of those fixtures, through both kernels and a no-optimisations build | **0** disagreements, no crashes or timeouts |
-| Fuzzing Rattle's grammar spec | all **3** known spec bugs found automatically, plus 5 new inputs with the same root causes |
-| Soundness bugs found in AnTT | none |
+1. **KernelDiff** runs AnTT's fast and proved kernels on the same inputs, including tens of thousands of mutated programs, and looks for any input where they give different verdicts. A split would mean one of them is wrong.
+2. **SpecGap** fuzzes Rattle's grammar spec, the spec its parser is proved against, and looks for programs the spec refuses even though a near-identical program is accepted.
 
-Full numbers and limits are below. To run it yourself, see [Quick start](#quick-start).
+## Key findings
 
-## Why
+1. **The two kernels agree everywhere I looked.** On all 2,293 core fixtures and 47,872 mutants of them, across all 13 areas of the theory, the fast and proved kernels never disagreed on accept or reject. On 25,872 of those mutants, a third build of the fast kernel with its optimisations turned off agreed too. No crashes, timeouts or limit hits.
+2. **A simple fuzzer finds the known parser-spec bugs on its own.** Three bugs in Rattle's grammar spec were [found by hand](https://modulovalue.com/blog/bugs-in-a-verified-parser/) in December 2026. A differential fuzzer over the spec flagged all three, plus five more inputs that hit the same root causes.
+3. **You don't need the 32 GiB compiler build to test the grammar spec.** The spec can be evaluated with AnTT alone, which builds in about 15 minutes with 9 GiB of RAM.
 
-[Rattle](https://github.com/anthropics/rattle) is Anthropic's verified, Rust-like systems language, released on 17 December 2026 as a research preview. Every proof in it is checked by AnTT, and AnTT ships two kernels: a fast one that `antt check` trusts, and a slow one whose rules are proved sound in Lean via [Aeneas](https://github.com/AeneasVerif/aeneas). AnTT's docs say the slow kernel was ported from the fast one, "so they may share a fault where its proof is silent". If the two ever disagree on whether a term type-checks, one of them is wrong.
+No soundness bug was found in AnTT. That is evidence, not proof; see [Limitations](#limitations).
 
-Proofs also only cover what the spec says. Rattle's parser is proved to match its grammar spec, but [three bugs](https://modulovalue.com/blog/bugs-in-a-verified-parser/) were found where the spec itself refuses programs it was meant to accept. That was by hand. This repo tries to do it automatically.
+## Example: a spec gap the fuzzer flags
+
+The fuzzer takes a small valid program, makes one generic edit, and compares the result with a control program that differs only slightly. Here the spec refuses a trait bound named `spec` when it comes last, but accepts the same bound when another bound follows it:
+
+```rust
+trait Shown: spec {}           // refused by the grammar spec
+trait Shown: spec + Sized {}   // accepted
+```
+
+This is bug 2 from modulovalue's post. The fuzzer found it, and four more places where the same thing happens (`Copy + spec`, `impl spec`, `impl Copy + spec`, `where T: spec`). All inputs and verdicts are in [`results/specgap/`](results/specgap/).
 
 ## Results
 
@@ -43,7 +53,7 @@ All on Rattle commit `3237c14`, one 4-core Xeon box with 15 GiB.
 | mutation campaign A | 31,882 mutants | main, proved | **0** |
 | mutation campaign B | 25,872 mutants | main, main with optimisations off, proved | **0** |
 
-- 47,872 distinct mutants of the 2,293 core fixtures, across all 13 areas (cubical, universe, hits, sealed, ...). About 8% are accepted by every kernel, the rest rejected by every kernel.
+- 47,872 distinct mutants of the 2,293 core fixtures, across all 13 areas (cubical, universe, hits, sealed, ...). About 7% (3,515) are accepted by every kernel, the rest rejected by every kernel.
 - On every rejected input all kernels refuse the same definition. The main and proved kernels name a different error kind on 18 fixtures and on 301 and 242 mutants; AnTT documents this as allowed. The optimised and plain builds of the main kernel never differ, not even in kind.
 - No limits, timeouts or crashes.
 - Nothing that looks like a soundness bug.
@@ -91,6 +101,18 @@ python3 weakspec/probe.py weakspec/specs.json out/weakspec    # needs dafny and 
 
 Mutation runs are seeded, but which mutants fit in the time limit depends on machine speed.
 
+## Repository layout
+
+| path | what is in it |
+|---|---|
+| [`scripts/`](scripts/) | AnTT build script, fixture runner, KernelDiff mutator and campaign summaries |
+| [`specgap/`](specgap/) | grammar-spec probe, variant generator, known-bug and new-trigger cases |
+| [`weakspec/`](weakspec/) | weak-contract probe (Dafny prototype) |
+| [`results/`](results/) | baseline, campaign and probe results, as committed |
+| [`docs/`](docs/) | method, KernelDiff and SpecGap write-ups, notes on AnTT's trusted base |
+| [`corpus/`](corpus/) | list of AnTT fixtures used as seeds (referenced by path, not copied) |
+| [`tests/`](tests/) | unit tests run in CI |
+
 ## Limitations
 
 - The mutator is token-level. It saturates (a third of mutants were duplicates by the end of campaign A) and most mutants are rejected early, so refusal paths get most of the testing.
@@ -134,7 +156,18 @@ Use the "Cite this repository" button on GitHub, which reads [`CITATION.cff`](CI
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff).
+GitHub's "Cite this repository" button reads [`CITATION.cff`](CITATION.cff). BibTeX:
+
+```bibtex
+@software{sridhar2026rattlespecgap,
+  author  = {Sridhar, Mukkandi},
+  title   = {rattle-specgap: differential testing of AnTT's kernels and fuzzing Rattle's grammar spec},
+  year    = {2026},
+  version = {0.2.0},
+  url     = {https://github.com/Mukkandi-Sridhar/rattle-specgap},
+  license = {Apache-2.0}
+}
+```
 
 ## Author
 
