@@ -95,7 +95,8 @@ See [`CITATION.cff`](CITATION.cff).
 
 ## Author
 
-Mukkandi Sridhar, B.Tech CSE (AI & ML), RGMCET. GitHub: [@Mukkandi-Sridhar](https://github.com/Mukkandi-Sridhar).
+Mukkandi Sridhar, Applied AI Engineer
+GitHub: [@Mukkandi-Sridhar](https://github.com/Mukkandi-Sridhar).
 
 ## License
 
