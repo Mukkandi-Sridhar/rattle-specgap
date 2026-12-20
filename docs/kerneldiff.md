@@ -57,7 +57,7 @@ mutation changes the statement, and both kernels agree on the new one.
 - No disagreement between the main and proved kernels, or between the optimised and plain main
   kernel, on ~48k inputs the fixture gate has never seen.
 - The mutator saturates: in campaign A a third of generated mutants were duplicates by the end.
-  Token-level operators don't reach deep. Most mutants are rejected early; only about 8% are
+  Token-level operators don't reach deep. Most mutants are rejected early; only about 7% are
   accepted by every kernel, so most of the run tests the refusal paths.
 - No coverage was measured, so I can't say how much of either kernel these mutants reached.
 - Agreement doesn't mean both are right: the proved kernel was ported from the main one and may
