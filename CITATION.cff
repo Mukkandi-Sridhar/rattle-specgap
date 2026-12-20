@@ -1,6 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "rattle-specgap: differential testing of AnTT's kernels and fuzzing Rattle's grammar spec"
+abstract: >-
+  An independent audit of Anthropic's Rattle language and its AnTT proof
+  assistant. KernelDiff runs AnTT's fast kernel and its proved kernel on all
+  2,293 core fixtures and on 47,872 mutants of them and finds 0 disagreements.
+  A grammar-spec fuzzer evaluates Rattle's verified grammar spec with AnTT
+  alone and rediscovers the three known spec bugs automatically.
 authors:
   - family-names: Sridhar
     given-names: Mukkandi
@@ -8,10 +14,16 @@ version: 0.2.0
 date-released: 2026-12-19
 license: Apache-2.0
 repository-code: "https://github.com/Mukkandi-Sridhar/rattle-specgap"
+url: "https://github.com/Mukkandi-Sridhar/rattle-specgap"
 keywords:
+  - rattle
   - anthropic-rattle
   - antt
   - formal-verification
   - proof-assistant
+  - proof-checker
   - differential-testing
+  - mutation-testing
   - fuzzing
+  - grammar-fuzzing
+  - aeneas

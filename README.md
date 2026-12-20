@@ -1,6 +1,29 @@
 # rattle-specgap
 
-Auditing Anthropic's Rattle and its AnTT proof assistant: differential testing (fuzzing) of AnTT's fast kernel against its Aeneas-verified kernel, and fuzzing Rattle's verified grammar spec for gaps between what it accepts and what its authors meant.
+**Testing Anthropic's Rattle and its AnTT proof checker.** 47,872 mutated programs through AnTT's fast kernel and its proved kernel with 0 disagreements, plus a grammar-spec fuzzer that finds all three known bugs in Rattle's verified parser spec on its own.
+
+[![CI](https://github.com/Mukkandi-Sridhar/rattle-specgap/actions/workflows/ci.yml/badge.svg)](https://github.com/Mukkandi-Sridhar/rattle-specgap/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Rattle commit 3237c14](https://img.shields.io/badge/Rattle-3237c14-orange.svg)](https://github.com/anthropics/rattle/commit/3237c1496bb7566637d2bacf51c67d8c984d4e56)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
+
+![0 mistakes found in the code checker of Anthropic's Rattle after 47,872 attempts](docs/assets/social-preview.png)
+
+rattle-specgap is an independent audit of [Rattle](https://github.com/anthropics/rattle), Anthropic's formally verified, Rust-like systems language, and of AnTT, the proof assistant that checks every Rattle proof. It does two things:
+
+1. **KernelDiff:** differential testing and mutation fuzzing of AnTT's fast kernel against its slow kernel, whose rules are proved sound in Lean via Aeneas.
+2. **SpecGap:** fuzzing Rattle's verified grammar spec for places where the spec refuses programs its authors meant to accept.
+
+## At a glance
+
+| What was tested | Result |
+|---|---|
+| AnTT's 2,293 core fixtures, fast kernel vs proved kernel | **0** disagreements |
+| 47,872 mutants of those fixtures, through both kernels and a no-optimisations build | **0** disagreements, no crashes or timeouts |
+| Fuzzing Rattle's grammar spec | all **3** known spec bugs found automatically, plus 5 new inputs with the same root causes |
+| Soundness bugs found in AnTT | none |
+
+Full numbers and limits are below. To run it yourself, see [Quick start](#quick-start).
 
 ## Why
 
@@ -44,7 +67,7 @@ The new triggers share root causes with bugs 2 and 3; they are not new bugs. Det
 
 Degenerate implementations (always reject, empty output, always -1) verify against 3 of 4 weak contracts and against 0 of 4 strengthened ones, with honest implementations verifying against all 8. The contracts are toy examples I wrote to test the harness; Rattle's own contracts need the full build, which I haven't run.
 
-## Reproduce
+## Quick start
 
 Needs x86-64 Linux, [rustup](https://rustup.rs/), a C compiler, Python 3, about 9 GiB of RAM and 15 minutes for the build.
 
@@ -78,6 +101,26 @@ Mutation runs are seeded, but which mutants fit in the time limit depends on mac
 - The grammar probe starts from 11 hand-picked program shapes, and its flagged pairs were triaged by hand.
 - Probe A has not been run on any Rattle contract.
 - One machine only: Ubuntu 24.04, 4-core Intel Xeon at 2.3 GHz, 15 GiB RAM.
+
+## FAQ
+
+**What is Rattle?**
+Rattle is Anthropic's verified, Rust-like systems programming language, released on 17 December 2026 as a research preview. Every proof in it is checked by AnTT.
+
+**What is AnTT?**
+AnTT is the proof assistant behind Rattle. It has two kernels: a fast one (`antt-judge`) that `antt check` trusts, and a slow one ported from it whose rules are proved sound in Lean via Aeneas.
+
+**Did this find a soundness bug in AnTT?**
+No. Across 2,293 fixtures and 47,872 mutants the two kernels never gave different verdicts. That is evidence, not proof: the kernels may share a fault, and the mutator is token-level.
+
+**Did it find new bugs in Rattle's parser spec?**
+It found the three bugs that modulovalue reported by hand, and five more inputs that trigger the same root causes as bugs 2 and 3. It found no new root causes.
+
+**Do I need the 32 GiB Rattle compiler build?**
+No. The grammar probe runs Rattle's grammar spec with AnTT alone. Building AnTT takes about 9 GiB of RAM and 15 minutes.
+
+**How do I cite this?**
+Use the "Cite this repository" button on GitHub, which reads [`CITATION.cff`](CITATION.cff).
 
 ## Related work
 
