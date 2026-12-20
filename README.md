@@ -96,6 +96,7 @@ See [`CITATION.cff`](CITATION.cff).
 ## Author
 
 Mukkandi Sridhar, Applied AI Engineer
+
 GitHub: [@Mukkandi-Sridhar](https://github.com/Mukkandi-Sridhar).
 
 ## License
